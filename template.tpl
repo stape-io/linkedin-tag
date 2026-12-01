@@ -162,7 +162,7 @@ ___TEMPLATE_PARAMETERS___
             "name": "autoMapEventData",
             "checkboxText": "Automap Event Data",
             "simpleValueType": true,
-            "help": "If enabled, the tag will attempt to automatically map parameters from your event data.\n\u003cbr/\u003e\u003cbr/\u003e\nAny value you manually enter in a field below will always override the auto-mapped value.\n\u003cbr/\u003e\u003cbr/\u003e\nDefault mappings:\n\u003cul\u003e\n\u003cli\u003eConversion Happened At:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.conversion_happened_at\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.event_time\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003eCurrent Timestamp\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eEvent ID:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.eventId\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.event_id\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eAmount:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.value\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eSum of Price * Quantity from eventData.items[] or eventData.ecommerce.items[]\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eCurrency:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.currency\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eCurrency from eventData.items[] or eventData.ecommerce.items[]\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003ePlaintext IP Address:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.ip_override\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.ip_address\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eGoogle Advertising ID:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.google_aid\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.gaid\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003c/ul\u003e",
+            "help": "If enabled, the tag will attempt to automatically map parameters from your event data.\n\u003cbr/\u003e\u003cbr/\u003e\nAny value you manually enter in a field below will always override the auto-mapped value.\n\u003cbr/\u003e\u003cbr/\u003e\nDefault mappings:\n\u003cul\u003e\n\u003cli\u003eConversion Happened At:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.conversion_happened_at\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.event_time\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003eCurrent Timestamp\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eEvent ID:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.eventId\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.event_id\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eAmount:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.value\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eSum of Price * Quantity from eventData.items[] or eventData.ecommerce.items[]\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eCurrency:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.currency\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eCurrency from eventData.items[] or eventData.ecommerce.items[]\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003c/ul\u003e",
             "defaultValue": true
           },
           {
@@ -220,14 +220,14 @@ ___TEMPLATE_PARAMETERS___
           {
             "type": "LABEL",
             "name": "userIdsLabel",
-            "displayName": "The tag will automatically parse data, but you can provide these parameters explicitly. At least one identifier is required."
+            "displayName": "The tag will automatically parse data, but you can provide these parameters explicitly. At least one user identifier is required: one of the IDs below, an External ID, or both First Name and Last Name in User Info."
           },
           {
             "type": "CHECKBOX",
             "name": "autoMapUserIds",
             "checkboxText": "Automap User IDs",
             "simpleValueType": true,
-            "help": "If enabled, the tag will attempt to automatically map parameters from your event data.\n\u003cbr/\u003e\u003cbr/\u003e\nAny value you manually enter in a field below will always override the auto-mapped value.\n\u003cbr/\u003e\u003cbr/\u003e\nDefault mappings:\n\u003cul\u003e\n\u003cli\u003eEmail:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.email\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.email_address\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.email\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.email_address\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.sha256_email_address\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eLinkedIn First Party Ads Tracking UUID:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eli_fat_id\u003c/i\u003e URL parameter\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eli_fat_id\u003c/i\u003e cookie\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.common_cookie.li_fat_id\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.li_fat_id\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.linkedinFirstPartyId\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eACXIOM ID:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.acxiomID\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eOracle MOAT ID:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.moatID\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003ePlaintext IP Address IPv4:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.ip_override\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eGoogle Advertising ID:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.x-ga-resettable_device_id\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003c/ul\u003e",
+            "help": "If enabled, the tag will attempt to automatically map parameters from your event data.\n\u003cbr/\u003e\u003cbr/\u003e\nAny value you manually enter in a field below will always override the auto-mapped value.\n\u003cbr/\u003e\u003cbr/\u003e\nDefault mappings:\n\u003cul\u003e\n\u003cli\u003eEmail (hashed automatically if not SHA256 hashed):\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.email\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.email_address\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.email\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.email_address\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.sha256_email_address\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003ePhone (normalized to digits and hashed automatically if not SHA256 hashed):\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.phone\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.phone_number\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.phone\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.phone_number\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.sha256_phone_number\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eLinkedIn First Party Ads Tracking UUID:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eli_fat_id\u003c/i\u003e URL parameter\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eli_fat_id\u003c/i\u003e cookie\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.common_cookie.li_fat_id\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.li_fat_id\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.linkedinFirstPartyId\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eACXIOM ID:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.acxiomID\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eOracle MOAT ID:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.moatID\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eIP Address (IPv4 plaintext or SHA256 hashed):\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.ip_override\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eGoogle Advertising ID:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.x-ga-resettable_device_id\u003c/i\u003e (only when \u003ci\u003eeventData.x-ga-platform\u003c/i\u003e is \u003ci\u003eandroid\u003c/i\u003e)\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003c/ul\u003e\n\u003cbr/\u003e\nLead ID is not auto-mapped.",
             "defaultValue": true
           },
           {
@@ -250,6 +250,10 @@ ___TEMPLATE_PARAMETERS___
                     "displayValue": "Email (if not SHA256 hashed, it will be automatically hashed)"
                   },
                   {
+                    "value": "phone",
+                    "displayValue": "Phone in E.164 format (if not SHA256 hashed, it will be automatically hashed)"
+                  },
+                  {
                     "value": "linkedinFirstPartyId",
                     "displayValue": "LinkedIn First Party Ads Tracking UUID (\"li_fat_id\" cookie or URL parameter value)"
                   },
@@ -263,11 +267,15 @@ ___TEMPLATE_PARAMETERS___
                   },
                   {
                     "value": "ipAddress",
-                    "displayValue": "Plaintext IP Address (IPv4 only)"
+                    "displayValue": "IP Address (IPv4 only, plaintext or SHA256 hashed)"
                   },
                   {
                     "value": "googleAid",
                     "displayValue": "Google Advertising ID (GAID/AAID)"
+                  },
+                  {
+                    "value": "lead",
+                    "displayValue": "Lead ID (Lead Gen Form response ID or urn:li:leadGenFormResponse URN)"
                   }
                 ]
               },
@@ -295,14 +303,14 @@ ___TEMPLATE_PARAMETERS___
           {
             "type": "LABEL",
             "name": "userInfoLabel",
-            "displayName": "The tag will attempt to automatically parse data, but you can provide these parameters explicitly. When including User Info data, at least \u003ci\u003eFirst Name\u003c/i\u003e and \u003ci\u003eLast Name\u003c/i\u003e are required."
+            "displayName": "The tag will attempt to automatically parse data, but you can provide these parameters explicitly. When including User Info data, at least \u003ci\u003eFirst Name\u003c/i\u003e and \u003ci\u003eLast Name\u003c/i\u003e are required.\n\u003cbr/\u003e\u003cbr/\u003e\nFirst Name and Last Name accept plaintext or SHA256 hashed values. If either one is hashed, the tag hashes the other as well and sends both as hashed names."
           },
           {
             "type": "CHECKBOX",
             "name": "autoMapUserInfo",
             "checkboxText": "Automap User Info",
             "simpleValueType": true,
-            "help": "If enabled, the tag will attempt to automatically map parameters from your event data.\n\u003cbr/\u003e\u003cbr/\u003e\nAny value you manually enter in a field below will always override the auto-mapped value.\n\u003cbr/\u003e\u003cbr/\u003e\nDefault mappings:\n\u003cul\u003e\n\u003cli\u003eFirst Name:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.firstName\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.FirstName\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.nameFirst\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.first_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.first_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_address.first_name\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eLast Name:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.lastName\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.LastName\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.nameLast\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.last_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.last_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_address.last_name\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eJob Title:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.jobTitle\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.jobTitle\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.job_title\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eCompany Name:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.companyName\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.company_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.companyName\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.company_name\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eCountry Code:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.countryCode\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.country\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.country\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_address.country\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003ePlaintext IP Address:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.ip_override\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.ip_address\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eGoogle Advertising ID:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.google_aid\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.gaid\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003c/ul\u003e",
+            "help": "If enabled, the tag will attempt to automatically map parameters from your event data.\n\u003cbr/\u003e\u003cbr/\u003e\nAny value you manually enter in a field below will always override the auto-mapped value.\n\u003cbr/\u003e\u003cbr/\u003e\nDefault mappings:\n\u003cul\u003e\n\u003cli\u003eFirst Name:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.firstName\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.FirstName\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.nameFirst\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.first_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.first_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.address.first_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.sha256_first_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.address.sha256_first_name\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eLast Name:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.lastName\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.LastName\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.nameLast\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.last_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.last_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.address.last_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.sha256_last_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.address.sha256_last_name\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eJob Title:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.jobTitle\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.jobTitle\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.job_title\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eCompany Name:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.companyName\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.company_name\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.companyName\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.company_name\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli\u003eCountry Code:\n\u003cul\u003e\n\u003cli\u003e\u003ci\u003eeventData.countryCode\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.country\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.country\u003c/i\u003e\u003c/li\u003e\n\u003cli\u003e\u003ci\u003eeventData.user_data.address.country\u003c/i\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003c/ul\u003e",
             "defaultValue": true
           },
           {
@@ -322,11 +330,11 @@ ___TEMPLATE_PARAMETERS___
                 "selectItems": [
                   {
                     "value": "firstName",
-                    "displayValue": "First Name"
+                    "displayValue": "First Name (plaintext or SHA256 hashed)"
                   },
                   {
                     "value": "lastName",
-                    "displayValue": "Last Name"
+                    "displayValue": "Last Name (plaintext or SHA256 hashed)"
                   },
                   {
                     "value": "jobTitle",
@@ -450,7 +458,7 @@ let gtmOnFailure = () => {
 /*==============================================================================
 ==============================================================================*/
 
-const API_VERSION = '202605';
+const API_VERSION = '202611';
 const eventData = getAllEventData();
 
 if (shouldExitEarly(data, eventData)) return;
@@ -561,24 +569,16 @@ function handleConversionEvent(data, eventData) {
 }
 
 function validateMappedData(postBody) {
-  const hasUserIds =
-    getType(postBody.user) === 'object' &&
-    getType(postBody.user.userIds) === 'array' &&
-    postBody.user.userIds.some((userId) => userId.idValue);
-  if (!hasUserIds) {
-    return 'User IDs are missing. Set at least one of the following IDs (Email, LinkedIn First Party Ads Tracking UUID, ACXIOM ID, Oracle MOAT ID, IP Address or Google Advertising ID).';
-  }
+  const user = postBody.user;
+  const userInfo = user.userInfo || {};
+  const hasUserIds = user.userIds.length > 0;
+  const hasPlainNames = !!(userInfo.firstName && userInfo.lastName);
+  const hasHashedNames = !!(userInfo.hashedFirstName && userInfo.hashedLastName);
+  const hasExternalIds = getType(user.externalIds) === 'array' && user.externalIds.length > 0;
 
-  const hasUserInfo =
-    getType(postBody.user) === 'object' && getType(postBody.user.userInfo) === 'object';
-  // Ignore empty strings to avoid breaking changes.
-  const hasFirstAndLastName =
-    hasUserInfo &&
-    getType(postBody.user.userInfo.firstName) === 'string' &&
-    getType(postBody.user.userInfo.lastName) === 'string';
-  if (hasUserInfo && !hasFirstAndLastName) {
-    return 'First Name and Last Name are missing. Set both First Name and Last Name when passing User Info data.';
-  }
+  if (hasUserIds || hasPlainNames || hasHashedNames || hasExternalIds || user.lead) return;
+
+  return 'User identifiers are missing. Set at least one of the following: Email, Phone, LinkedIn First Party Ads Tracking UUID, ACXIOM ID, Oracle MOAT ID, IP Address, Google Advertising ID, Lead ID, External ID, or both First Name and Last Name.';
 }
 
 function sendConversionToLinkedIn(data, postUrl, postBody, postHeaders) {
@@ -630,6 +630,8 @@ function getPostBody(data, eventData) {
       externalIds: getExternalIds(data, eventData)
     }
   };
+  const lead = getLead(data);
+  if (lead) result.user.lead = lead;
   const conversionValue = getConversionValue(eventData, eventDataOverride, autoMapEventDataEnabled);
   if (conversionValue) result.conversionValue = conversionValue;
   return result;
@@ -643,6 +645,13 @@ function getExternalIds(data, eventData) {
   } else if (data.autoMapExternalIds && eventData.user_id) {
     return [makeString(eventData.user_id)];
   }
+}
+
+function getLead(data) {
+  const leadUrnPrefix = 'urn:li:leadGenFormResponse:';
+  const lead = makeString(makeOverrideTableMap(data.userIds).lead || '').trim();
+  if (!lead) return;
+  return lead.indexOf(leadUrnPrefix) === 0 ? lead : leadUrnPrefix + lead;
 }
 
 function getConversionRuleUrn(data) {
@@ -728,13 +737,14 @@ function getUserIds(data, eventData) {
       idType: 'ORACLE_MOAT_ID',
       idValue: getOracleMoatId(eventData, userIdsOverride, autoMapEnabled)
     },
-    {
-      idType: 'PLAINTEXT_IP_ADDRESS',
-      idValue: getIpAddress(eventData, userIdsOverride, autoMapEnabled)
-    },
+    getIpAddressUserId(eventData, userIdsOverride, autoMapEnabled),
     {
       idType: 'GOOGLE_AID',
       idValue: getGoogleAid(eventData, userIdsOverride, autoMapEnabled)
+    },
+    {
+      idType: 'SHA256_PHONE',
+      idValue: hashPhoneNumber(getUserPhone(eventData, userIdsOverride, autoMapEnabled))
     }
   ];
 
@@ -743,23 +753,35 @@ function getUserIds(data, eventData) {
 
 function getEmailAddressFromEventData(eventData) {
   const eventDataUserData = eventData.user_data || {};
-  const email =
+  return getFirstItem(
     eventData.email ||
-    eventData.email_address ||
-    eventDataUserData.email ||
-    eventDataUserData.email_address ||
-    eventDataUserData.sha256_email_address;
-  const emailType = getType(email);
+      eventData.email_address ||
+      eventDataUserData.email ||
+      eventDataUserData.email_address ||
+      eventDataUserData.sha256_email_address
+  );
+}
 
-  if (emailType === 'string') return email;
-  else if (emailType === 'array' || emailType === 'object') return email[0];
-
-  return;
+function getPhoneNumberFromEventData(eventData) {
+  const eventDataUserData = eventData.user_data || {};
+  return getFirstItem(
+    eventData.phone ||
+      eventData.phone_number ||
+      eventDataUserData.phone ||
+      eventDataUserData.phone_number ||
+      eventDataUserData.sha256_phone_number
+  );
 }
 
 function getUserEmail(eventData, userIdsOverride, autoMapEnabled) {
   return (
     userIdsOverride.email || (autoMapEnabled ? getEmailAddressFromEventData(eventData) : '') || ''
+  );
+}
+
+function getUserPhone(eventData, userIdsOverride, autoMapEnabled) {
+  return (
+    userIdsOverride.phone || (autoMapEnabled ? getPhoneNumberFromEventData(eventData) : '') || ''
   );
 }
 
@@ -792,9 +814,12 @@ function getOracleMoatId(eventData, userIdsOverride, autoMapEnabled) {
   return userIdsOverride.moatID || (autoMapEnabled ? (eventData.user_data || {}).moatID : '') || '';
 }
 
-function getIpAddress(eventData, userIdsOverride, autoMapEnabled) {
-  const ip = userIdsOverride.ipAddress || (autoMapEnabled ? eventData.ip_override : '') || '';
-  return isValidIpv4(ip) ? ip : '';
+function getIpAddressUserId(eventData, userIdsOverride, autoMapEnabled) {
+  const ip = makeString(
+    userIdsOverride.ipAddress || (autoMapEnabled ? eventData.ip_override : '') || ''
+  ).trim();
+  if (isHashed(ip)) return { idType: 'SHA256_IP_ADDRESS', idValue: ip };
+  return { idType: 'PLAINTEXT_IP_ADDRESS', idValue: isValidIpv4(ip) ? ip : '' };
 }
 
 function getGoogleAid(eventData, userIdsOverride, autoMapEnabled) {
@@ -818,7 +843,9 @@ function getUserFirstName(eventData, userAddress, userInfoOverride, autoMapEnabl
         eventData.nameFirst ||
         eventData.first_name ||
         (eventData.user_data || {}).first_name ||
-        userAddress.first_name
+        userAddress.first_name ||
+        (eventData.user_data || {}).sha256_first_name ||
+        userAddress.sha256_first_name
       : '') ||
     ''
   );
@@ -833,7 +860,9 @@ function getUserLastName(eventData, userAddress, userInfoOverride, autoMapEnable
         eventData.nameLast ||
         eventData.last_name ||
         (eventData.user_data || {}).last_name ||
-        userAddress.last_name
+        userAddress.last_name ||
+        (eventData.user_data || {}).sha256_last_name ||
+        userAddress.sha256_last_name
       : '') ||
     ''
   );
@@ -886,13 +915,34 @@ function getUserInfo(data, eventData) {
   }
   userAddress = userAddress[0] || userAddress || {};
 
-  return {
-    firstName: getUserFirstName(eventData, userAddress, userInfoOverride, autoMapEnabled),
-    lastName: getUserLastName(eventData, userAddress, userInfoOverride, autoMapEnabled),
-    title: getUserJobTitle(eventData, userInfoOverride, autoMapEnabled),
-    companyName: getUserCompanyName(eventData, userInfoOverride, autoMapEnabled),
-    countryCode: getUserCountryCode(eventData, userAddress, userInfoOverride, autoMapEnabled)
-  };
+  const userInfo = getUserNames(
+    getUserFirstName(eventData, userAddress, userInfoOverride, autoMapEnabled),
+    getUserLastName(eventData, userAddress, userInfoOverride, autoMapEnabled)
+  );
+  userInfo.title = getUserJobTitle(eventData, userInfoOverride, autoMapEnabled);
+  userInfo.companyName = getUserCompanyName(eventData, userInfoOverride, autoMapEnabled);
+  userInfo.countryCode = getUserCountryCode(
+    eventData,
+    userAddress,
+    userInfoOverride,
+    autoMapEnabled
+  );
+  return userInfo;
+}
+
+// LinkedIn rejects a plaintext name paired with a hashed one, so when either
+// name arrives hashed, the other is hashed too and both go in the hashed fields.
+function getUserNames(firstName, lastName) {
+  if (!isHashed(firstName) && !isHashed(lastName)) {
+    return { firstName: firstName, lastName: lastName };
+  }
+
+  const names = {};
+  const hashedFirstName = hashName(firstName);
+  const hashedLastName = hashName(lastName);
+  if (hashedFirstName) names.hashedFirstName = hashedFirstName;
+  if (hashedLastName) names.hashedLastName = hashedLastName;
+  return names;
 }
 
 /*==============================================================================
@@ -961,6 +1011,43 @@ function hashData(value) {
   value = makeString(value).trim().toLowerCase();
 
   return sha256Sync(value, { outputEncoding: 'hex' });
+}
+
+function hashName(value) {
+  if (!value || isHashed(value)) return value;
+
+  const punctuation = ' \t\n\r!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~';
+  const normalizedName = makeString(value)
+    .toLowerCase()
+    .split('')
+    .filter((char) => punctuation.indexOf(char) === -1)
+    .join('');
+  if (!normalizedName) return '';
+
+  return sha256Sync(normalizedName, { outputEncoding: 'hex' });
+}
+
+// LinkedIn expects the E.164 number without the leading "+" (digits only) before hashing.
+function hashPhoneNumber(value) {
+  if (!value) return '';
+
+  value = makeString(value).trim();
+  if (isHashed(value)) return value;
+
+  const digits = value
+    .split('')
+    .filter((char) => '0123456789'.indexOf(char) !== -1)
+    .join('');
+  if (!digits) return '';
+
+  return sha256Sync(digits, { outputEncoding: 'hex' });
+}
+
+function getFirstItem(value) {
+  const type = getType(value);
+  if (type === 'string') return value;
+  if (type === 'number') return makeString(value);
+  if (type === 'array' || type === 'object') return value[0];
 }
 
 function makeOverrideTableMap(values) {
@@ -1343,6 +1430,214 @@ scenarios:
     \ lastName and countryCode shouldn\\'t be present when user_data.address is not\
     \ supplied.');\n    }\n  }\n  callback(200, {}, '');\n});\n\nrunCode(mockData);\n\
     \nassertApi('gtmOnSuccess').wasCalled();\nassertApi('gtmOnFailure').wasNotCalled();"
+- name: '[Request] Uses API version 202611 and fails on non-2xx responses'
+  code: |-
+    mock('getAllEventData', () => ({ user_data: { email: 'test@example.com' } }));
+
+    mock('sendHttpRequest', (url, callback, options, body) => {
+      assertThat(url).isEqualTo('https://api.linkedin.com/rest/conversionEvents');
+      assertThat(options.method).isEqualTo('POST');
+      assertThat(options.headers['LinkedIn-Version']).isEqualTo('202611');
+      assertThat(options.headers.Authorization).isEqualTo('Bearer token');
+      assertThat(JSON.parse(body).conversion).isEqualTo('urn:lla:llaPartnerConversion:123123');
+      callback(422, {}, '');
+    });
+
+    runCode(mockData);
+
+    assertApi('sendHttpRequest').wasCalled();
+    assertApi('gtmOnSuccess').wasNotCalled();
+    assertApi('gtmOnFailure').wasCalled();
+- name: '[User IDs] Maps phone to SHA256_PHONE from event data and override'
+  code: |-
+    const phoneHash = 'e323ec626319ca94ee8bff2e4c87cf613be6ea19919ed1364124e16807ab3176';
+
+    [
+      { eventData: { user_data: { phone_number: '+1 (650) 555-1212' } } },
+      { eventData: { phone: 16505551212 } },
+      { eventData: { phone_number: '+16505551212' } },
+      { eventData: { user_data: { phone: '+1 650 555 1212' } } },
+      { eventData: { user_data: { phone_number: ['+16505551212', '+15555555555'] } } },
+      { eventData: { user_data: { sha256_phone_number: phoneHash } } },
+      {
+        eventData: { user_data: { phone_number: '+15555555555' } },
+        userIds: [{ name: 'phone', value: '+1-650-555-1212' }]
+      }
+    ].forEach((scenario) => {
+      let requestBody;
+      mock('getAllEventData', () => scenario.eventData);
+      mock('sendHttpRequest', (url, callback, options, body) => {
+        requestBody = JSON.parse(body);
+        callback(201, {}, '');
+      });
+
+      runCode({
+        type: 'conversion',
+        accessToken: 'token',
+        conversionRuleUrn: '123123',
+        userIds: scenario.userIds
+      });
+
+      assertThat(requestBody.user.userIds).isEqualTo([{ idType: 'SHA256_PHONE', idValue: phoneHash }]);
+    });
+
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: '[User IDs] Sends IP as plaintext or SHA256 hashed and skips invalid IPs'
+  code: |-
+    const ipHash = '1df16d3628ccba57bf0efc31c0740c57e849bf2ea639542c283b902dc6626ef0';
+
+    [
+      {
+        eventData: { ip_override: '103.20.92.12' },
+        expected: [{ idType: 'PLAINTEXT_IP_ADDRESS', idValue: '103.20.92.12' }]
+      },
+      {
+        eventData: { ip_override: '103.20.92.12' },
+        userIds: [{ name: 'ipAddress', value: ipHash }],
+        expected: [{ idType: 'SHA256_IP_ADDRESS', idValue: ipHash }]
+      },
+      { eventData: { ip_override: '2001:db8::1' }, expected: [] },
+      { eventData: { ip_override: '999.1.1.1' }, expected: [] }
+    ].forEach((scenario) => {
+      let requestBody;
+      scenario.eventData.email = 'test@example.com';
+      mock('getAllEventData', () => scenario.eventData);
+      mock('sendHttpRequest', (url, callback, options, body) => {
+        requestBody = JSON.parse(body);
+        callback(201, {}, '');
+      });
+
+      runCode({
+        type: 'conversion',
+        accessToken: 'token',
+        conversionRuleUrn: '123123',
+        userIds: scenario.userIds
+      });
+
+      const nonEmailIds = requestBody.user.userIds.filter((id) => id.idType !== 'SHA256_EMAIL');
+      assertThat(nonEmailIds).isEqualTo(scenario.expected);
+    });
+
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: '[User Info] Sends plaintext names or hashed names, never a mix of both'
+  code: |-
+    const mikeHash = '64b4d0f47c93ce23d157e68a58767356283dc9b63c459d45d0e0e39b3a64b9b9';
+    const smithHash = '6627835f988e2c5e50533d491163072d3f4f41f5c8b04630150debb3722ca2dd';
+    const jeanLucOneilHash = '8b07b031ec4edd92e2166778218eea82f85abcbbbcb95a0d77e2121c7283a2b3';
+
+    [
+      {
+        eventData: { user_data: { address: { first_name: 'Mike', last_name: 'Smith' } } },
+        expected: { firstName: 'Mike', lastName: 'Smith', title: '', companyName: '', countryCode: '' }
+      },
+      {
+        eventData: {
+          user_data: { address: { sha256_first_name: mikeHash, sha256_last_name: smithHash } }
+        },
+        expected: { hashedFirstName: mikeHash, hashedLastName: smithHash, title: '', companyName: '', countryCode: '' }
+      },
+      {
+        eventData: { user_data: { sha256_first_name: mikeHash, sha256_last_name: smithHash } },
+        expected: { hashedFirstName: mikeHash, hashedLastName: smithHash, title: '', companyName: '', countryCode: '' }
+      },
+      {
+        eventData: {},
+        userInfo: [
+          { name: 'firstName', value: 'Jean-Luc O\'Neil' },
+          { name: 'lastName', value: smithHash },
+          { name: 'countryCode', value: 'US' }
+        ],
+        expected: {
+          hashedFirstName: jeanLucOneilHash,
+          hashedLastName: smithHash,
+          title: '',
+          companyName: '',
+          countryCode: 'US'
+        }
+      },
+      {
+        eventData: {},
+        userInfo: [{ name: 'firstName', value: mikeHash }],
+        expected: { hashedFirstName: mikeHash, title: '', companyName: '', countryCode: '' }
+      }
+    ].forEach((scenario) => {
+      let requestBody;
+      scenario.eventData.email = 'test@example.com';
+      mock('getAllEventData', () => scenario.eventData);
+      mock('sendHttpRequest', (url, callback, options, body) => {
+        requestBody = JSON.parse(body);
+        callback(201, {}, '');
+      });
+
+      runCode({
+        type: 'conversion',
+        accessToken: 'token',
+        conversionRuleUrn: '123123',
+        userInfo: scenario.userInfo
+      });
+
+      assertThat(requestBody.user.userInfo).isEqualTo(scenario.expected);
+    });
+
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: '[User] Sends events identified only by lead, external ID or names'
+  code: |-
+    const smithHash = '6627835f988e2c5e50533d491163072d3f4f41f5c8b04630150debb3722ca2dd';
+
+    [
+      {
+        mockData: { userIds: [{ name: 'lead', value: '8f7356abcd9-8d5c-49ca' }] },
+        assertUser: (user) => assertThat(user.lead).isEqualTo('urn:li:leadGenFormResponse:8f7356abcd9-8d5c-49ca')
+      },
+      {
+        mockData: { userIds: [{ name: 'lead', value: ' urn:li:leadGenFormResponse:123 ' }] },
+        assertUser: (user) => assertThat(user.lead).isEqualTo('urn:li:leadGenFormResponse:123')
+      },
+      {
+        mockData: { externalIds: 'abc-external-123' },
+        assertUser: (user) => assertThat(user.externalIds).isEqualTo(['abc-external-123'])
+      },
+      {
+        mockData: { userInfo: [{ name: 'firstName', value: 'Mike' }, { name: 'lastName', value: 'Smith' }] },
+        assertUser: (user) => assertThat(user.userInfo.lastName).isEqualTo('Smith')
+      },
+      {
+        mockData: { userInfo: [{ name: 'firstName', value: 'Mike' }, { name: 'lastName', value: smithHash }] },
+        assertUser: (user) => assertThat(user.userInfo.hashedLastName).isEqualTo(smithHash)
+      }
+    ].forEach((scenario) => {
+      let requestBody;
+      mock('getAllEventData', () => ({}));
+      mock('sendHttpRequest', (url, callback, options, body) => {
+        requestBody = JSON.parse(body);
+        callback(201, {}, '');
+      });
+
+      const copyMockData = { type: 'conversion', accessToken: 'token', conversionRuleUrn: '123123' };
+      ['userIds', 'userInfo', 'externalIds'].forEach((key) => {
+        copyMockData[key] = scenario.mockData[key];
+      });
+      runCode(copyMockData);
+
+      assertThat(requestBody.user.userIds).isEqualTo([]);
+      scenario.assertUser(requestBody.user);
+      if (!copyMockData.userIds) assertThat(requestBody.user.lead).isUndefined();
+    });
+
+    assertApi('gtmOnSuccess').wasCalled();
+    assertApi('gtmOnFailure').wasNotCalled();
+- name: '[Validation] Fails without a request when no user identifier is present'
+  code: |-
+    mock('getAllEventData', () => ({ first_name: 'Mike', phone: 'not a phone', ip_override: 'invalid' }));
+
+    runCode(mockData);
+
+    assertApi('sendHttpRequest').wasNotCalled();
+    assertApi('gtmOnSuccess').wasNotCalled();
+    assertApi('gtmOnFailure').wasCalled();
 setup: |-
   const JSON = require('JSON');
 
@@ -1354,6 +1649,13 @@ setup: |-
 
 
 ___NOTES___
+
+2026-12-01 - Change Notes:
+  - Add Phone as a User ID (SHA256_PHONE), auto-mapped from phone/phone_number/user_data.phone_number/user_data.sha256_phone_number; plaintext numbers are reduced to E.164 digits without "+" and hashed
+  - Send SHA256 hashed IP addresses as SHA256_IP_ADDRESS instead of dropping them, and add Lead ID (urn:li:leadGenFormResponse) support so lead-only conversions can be sent
+  - Add hashedFirstName/hashedLastName User Info support, auto-mapped from user_data(.address).sha256_first_name/sha256_last_name; when only one name is hashed, the other is hashed too, since LinkedIn rejects a plaintext and hashed mix
+  - Align validation with LinkedIn: events with only an External ID, a Lead ID, or a First Name and Last Name pair are now sent instead of failing; fix stale auto-mapping help texts
+  - Bump LinkedIn API version from 202605 to 202611
 
 2026-05-25 Change Notes:
  - Logging removal.

@@ -21,8 +21,8 @@ The tag automatically reads and maps standard event data fields. Auto-mapping ca
 All overrides take precedence over auto-mapped values:
 
 - **Event Data** — Conversion Happened At, Currency, Amount, Event ID
-- **User IDs** — SHA256 Email, LinkedIn First Party Ads Tracking UUID, ACXIOM ID, Oracle MOAT ID
-- **User Info** — First Name, Last Name, Job Title, Company Name, Country Code
+- **User IDs** — SHA256 Email, SHA256 Phone, LinkedIn First Party Ads Tracking UUID, ACXIOM ID, Oracle MOAT ID, IP Address (plaintext or SHA256 hashed), Google Advertising ID, Lead ID
+- **User Info** — First Name, Last Name (plaintext or SHA256 hashed), Job Title, Company Name, Country Code
 - **External IDs** — external identifiers linked to users
 
 ## Useful Resources

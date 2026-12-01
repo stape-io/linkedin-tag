@@ -30,7 +30,7 @@ let gtmOnFailure = () => {
 /*==============================================================================
 ==============================================================================*/
 
-const API_VERSION = '202605';
+const API_VERSION = '202611';
 const eventData = getAllEventData();
 
 if (shouldExitEarly(data, eventData)) return;
@@ -141,24 +141,16 @@ function handleConversionEvent(data, eventData) {
 }
 
 function validateMappedData(postBody) {
-  const hasUserIds =
-    getType(postBody.user) === 'object' &&
-    getType(postBody.user.userIds) === 'array' &&
-    postBody.user.userIds.some((userId) => userId.idValue);
-  if (!hasUserIds) {
-    return 'User IDs are missing. Set at least one of the following IDs (Email, LinkedIn First Party Ads Tracking UUID, ACXIOM ID, Oracle MOAT ID, IP Address or Google Advertising ID).';
-  }
+  const user = postBody.user;
+  const userInfo = user.userInfo || {};
+  const hasUserIds = user.userIds.length > 0;
+  const hasPlainNames = !!(userInfo.firstName && userInfo.lastName);
+  const hasHashedNames = !!(userInfo.hashedFirstName && userInfo.hashedLastName);
+  const hasExternalIds = getType(user.externalIds) === 'array' && user.externalIds.length > 0;
 
-  const hasUserInfo =
-    getType(postBody.user) === 'object' && getType(postBody.user.userInfo) === 'object';
-  // Ignore empty strings to avoid breaking changes.
-  const hasFirstAndLastName =
-    hasUserInfo &&
-    getType(postBody.user.userInfo.firstName) === 'string' &&
-    getType(postBody.user.userInfo.lastName) === 'string';
-  if (hasUserInfo && !hasFirstAndLastName) {
-    return 'First Name and Last Name are missing. Set both First Name and Last Name when passing User Info data.';
-  }
+  if (hasUserIds || hasPlainNames || hasHashedNames || hasExternalIds || user.lead) return;
+
+  return 'User identifiers are missing. Set at least one of the following: Email, Phone, LinkedIn First Party Ads Tracking UUID, ACXIOM ID, Oracle MOAT ID, IP Address, Google Advertising ID, Lead ID, External ID, or both First Name and Last Name.';
 }
 
 function sendConversionToLinkedIn(data, postUrl, postBody, postHeaders) {
@@ -210,6 +202,8 @@ function getPostBody(data, eventData) {
       externalIds: getExternalIds(data, eventData)
     }
   };
+  const lead = getLead(data);
+  if (lead) result.user.lead = lead;
   const conversionValue = getConversionValue(eventData, eventDataOverride, autoMapEventDataEnabled);
   if (conversionValue) result.conversionValue = conversionValue;
   return result;
@@ -223,6 +217,13 @@ function getExternalIds(data, eventData) {
   } else if (data.autoMapExternalIds && eventData.user_id) {
     return [makeString(eventData.user_id)];
   }
+}
+
+function getLead(data) {
+  const leadUrnPrefix = 'urn:li:leadGenFormResponse:';
+  const lead = makeString(makeOverrideTableMap(data.userIds).lead || '').trim();
+  if (!lead) return;
+  return lead.indexOf(leadUrnPrefix) === 0 ? lead : leadUrnPrefix + lead;
 }
 
 function getConversionRuleUrn(data) {
@@ -308,13 +309,14 @@ function getUserIds(data, eventData) {
       idType: 'ORACLE_MOAT_ID',
       idValue: getOracleMoatId(eventData, userIdsOverride, autoMapEnabled)
     },
-    {
-      idType: 'PLAINTEXT_IP_ADDRESS',
-      idValue: getIpAddress(eventData, userIdsOverride, autoMapEnabled)
-    },
+    getIpAddressUserId(eventData, userIdsOverride, autoMapEnabled),
     {
       idType: 'GOOGLE_AID',
       idValue: getGoogleAid(eventData, userIdsOverride, autoMapEnabled)
+    },
+    {
+      idType: 'SHA256_PHONE',
+      idValue: hashPhoneNumber(getUserPhone(eventData, userIdsOverride, autoMapEnabled))
     }
   ];
 
@@ -323,23 +325,35 @@ function getUserIds(data, eventData) {
 
 function getEmailAddressFromEventData(eventData) {
   const eventDataUserData = eventData.user_data || {};
-  const email =
+  return getFirstItem(
     eventData.email ||
-    eventData.email_address ||
-    eventDataUserData.email ||
-    eventDataUserData.email_address ||
-    eventDataUserData.sha256_email_address;
-  const emailType = getType(email);
+      eventData.email_address ||
+      eventDataUserData.email ||
+      eventDataUserData.email_address ||
+      eventDataUserData.sha256_email_address
+  );
+}
 
-  if (emailType === 'string') return email;
-  else if (emailType === 'array' || emailType === 'object') return email[0];
-
-  return;
+function getPhoneNumberFromEventData(eventData) {
+  const eventDataUserData = eventData.user_data || {};
+  return getFirstItem(
+    eventData.phone ||
+      eventData.phone_number ||
+      eventDataUserData.phone ||
+      eventDataUserData.phone_number ||
+      eventDataUserData.sha256_phone_number
+  );
 }
 
 function getUserEmail(eventData, userIdsOverride, autoMapEnabled) {
   return (
     userIdsOverride.email || (autoMapEnabled ? getEmailAddressFromEventData(eventData) : '') || ''
+  );
+}
+
+function getUserPhone(eventData, userIdsOverride, autoMapEnabled) {
+  return (
+    userIdsOverride.phone || (autoMapEnabled ? getPhoneNumberFromEventData(eventData) : '') || ''
   );
 }
 
@@ -372,9 +386,12 @@ function getOracleMoatId(eventData, userIdsOverride, autoMapEnabled) {
   return userIdsOverride.moatID || (autoMapEnabled ? (eventData.user_data || {}).moatID : '') || '';
 }
 
-function getIpAddress(eventData, userIdsOverride, autoMapEnabled) {
-  const ip = userIdsOverride.ipAddress || (autoMapEnabled ? eventData.ip_override : '') || '';
-  return isValidIpv4(ip) ? ip : '';
+function getIpAddressUserId(eventData, userIdsOverride, autoMapEnabled) {
+  const ip = makeString(
+    userIdsOverride.ipAddress || (autoMapEnabled ? eventData.ip_override : '') || ''
+  ).trim();
+  if (isHashed(ip)) return { idType: 'SHA256_IP_ADDRESS', idValue: ip };
+  return { idType: 'PLAINTEXT_IP_ADDRESS', idValue: isValidIpv4(ip) ? ip : '' };
 }
 
 function getGoogleAid(eventData, userIdsOverride, autoMapEnabled) {
@@ -398,7 +415,9 @@ function getUserFirstName(eventData, userAddress, userInfoOverride, autoMapEnabl
         eventData.nameFirst ||
         eventData.first_name ||
         (eventData.user_data || {}).first_name ||
-        userAddress.first_name
+        userAddress.first_name ||
+        (eventData.user_data || {}).sha256_first_name ||
+        userAddress.sha256_first_name
       : '') ||
     ''
   );
@@ -413,7 +432,9 @@ function getUserLastName(eventData, userAddress, userInfoOverride, autoMapEnable
         eventData.nameLast ||
         eventData.last_name ||
         (eventData.user_data || {}).last_name ||
-        userAddress.last_name
+        userAddress.last_name ||
+        (eventData.user_data || {}).sha256_last_name ||
+        userAddress.sha256_last_name
       : '') ||
     ''
   );
@@ -466,13 +487,34 @@ function getUserInfo(data, eventData) {
   }
   userAddress = userAddress[0] || userAddress || {};
 
-  return {
-    firstName: getUserFirstName(eventData, userAddress, userInfoOverride, autoMapEnabled),
-    lastName: getUserLastName(eventData, userAddress, userInfoOverride, autoMapEnabled),
-    title: getUserJobTitle(eventData, userInfoOverride, autoMapEnabled),
-    companyName: getUserCompanyName(eventData, userInfoOverride, autoMapEnabled),
-    countryCode: getUserCountryCode(eventData, userAddress, userInfoOverride, autoMapEnabled)
-  };
+  const userInfo = getUserNames(
+    getUserFirstName(eventData, userAddress, userInfoOverride, autoMapEnabled),
+    getUserLastName(eventData, userAddress, userInfoOverride, autoMapEnabled)
+  );
+  userInfo.title = getUserJobTitle(eventData, userInfoOverride, autoMapEnabled);
+  userInfo.companyName = getUserCompanyName(eventData, userInfoOverride, autoMapEnabled);
+  userInfo.countryCode = getUserCountryCode(
+    eventData,
+    userAddress,
+    userInfoOverride,
+    autoMapEnabled
+  );
+  return userInfo;
+}
+
+// LinkedIn rejects a plaintext name paired with a hashed one, so when either
+// name arrives hashed, the other is hashed too and both go in the hashed fields.
+function getUserNames(firstName, lastName) {
+  if (!isHashed(firstName) && !isHashed(lastName)) {
+    return { firstName: firstName, lastName: lastName };
+  }
+
+  const names = {};
+  const hashedFirstName = hashName(firstName);
+  const hashedLastName = hashName(lastName);
+  if (hashedFirstName) names.hashedFirstName = hashedFirstName;
+  if (hashedLastName) names.hashedLastName = hashedLastName;
+  return names;
 }
 
 /*==============================================================================
@@ -541,6 +583,43 @@ function hashData(value) {
   value = makeString(value).trim().toLowerCase();
 
   return sha256Sync(value, { outputEncoding: 'hex' });
+}
+
+function hashName(value) {
+  if (!value || isHashed(value)) return value;
+
+  const punctuation = ' \t\n\r!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~';
+  const normalizedName = makeString(value)
+    .toLowerCase()
+    .split('')
+    .filter((char) => punctuation.indexOf(char) === -1)
+    .join('');
+  if (!normalizedName) return '';
+
+  return sha256Sync(normalizedName, { outputEncoding: 'hex' });
+}
+
+// LinkedIn expects the E.164 number without the leading "+" (digits only) before hashing.
+function hashPhoneNumber(value) {
+  if (!value) return '';
+
+  value = makeString(value).trim();
+  if (isHashed(value)) return value;
+
+  const digits = value
+    .split('')
+    .filter((char) => '0123456789'.indexOf(char) !== -1)
+    .join('');
+  if (!digits) return '';
+
+  return sha256Sync(digits, { outputEncoding: 'hex' });
+}
+
+function getFirstItem(value) {
+  const type = getType(value);
+  if (type === 'string') return value;
+  if (type === 'number') return makeString(value);
+  if (type === 'array' || type === 'object') return value[0];
 }
 
 function makeOverrideTableMap(values) {
