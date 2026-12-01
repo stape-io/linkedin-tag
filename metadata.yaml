@@ -1,6 +1,8 @@
 homepage: 'https://stape.io/'
 documentation: 'https://stape.io/blog/linkedin-conversion-api-tag-for-server-google-tag-manager'
 versions:
+  - sha: 9a6043481c7aefadd4fc83513ce3cfda24c8ea40
+    changeNotes: Updated API version to 202611. Added Phone, hashed IP, hashed names and Lead ID support.
   - sha: 0e5db849f4655036bc3af19935f36f2730c23149
     changeNotes: Logging removal.
   - sha: 48803adaca3c57d419f653ac2df01ae7c5bda1b0
